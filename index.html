@@ -18,11 +18,11 @@
 (function () {
   var RT = "https://news.primstore.online";
   var PITCH = 1541;
-  /* Teste A/B da VTurb: delay (s) do pitch de cada video. A chave e o ID do video (config.id do player). */
+  /* Teste A/B da VTurb (GA MLEAD 01/02/03): delay (s) do pitch de cada video. A chave e o config.id do player sorteado. */
   var VARIANTS = {
-    "6b1ea2b82c5afb83ea906c36": { name: "ML1", delay: 1616 },
-    "6b1ea263289ba99b3d679a4a": { name: "ML2", delay: 1623 },
-    "6b1ea2112350d7e5eb08d44f": { name: "ML3", delay: 1541 }
+    "6b202a20173190be2cae0d77": { name: "ML1", delay: 1616 },
+    "6b202a46289ba99b3d686c40": { name: "ML2", delay: 1623 },
+    "6b202a63c03872e3e1baa6d0": { name: "ML3", delay: 1541 }
   };
   window.__listPitch = VARIANTS;
   var variant = "";
