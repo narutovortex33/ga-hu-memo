@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="hu"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Hivatalos weboldal</title>
+  <meta name="description" content="Hivatalos weboldal">
+  <meta name="author" content="Hivatalos weboldal">
+  <meta property="og:title" content="Hivatalos weboldal">
+  <meta property="og:description" content="Hivatalos weboldal">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css?v=20250937">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <script src="https://news.primstore.online/uniclick.js?attribution=lastpaid&cookiedomain=&cookieduration=90&defaultcampaignid=&regviewonce=false&script_id=6ace0f3bb4a6d7b2371eb043"></script>
+  <script>
+(function () {
+  var RT = "https://news.primstore.online";
+  var PITCH = 1541;
+  /* Teste A/B da VTurb (GA MLEAD 01/02/03): delay (s) do pitch de cada video. A chave e o config.id do player sorteado. */
+  var VARIANTS = {
+    "6b202a20173190be2cae0d77": { name: "ML1", delay: 1616 },
+    "6b202a46289ba99b3d686c40": { name: "ML2", delay: 1623 },
+    "6b202a63c03872e3e1baa6d0": { name: "ML3", delay: 1541 }
+  };
+  window.__listPitch = VARIANTS;
+  var variant = "";
+  document.addEventListener("player:ready", function (e) {
+    var c = (e.detail && e.detail.config) || {};
+    var v = VARIANTS[c.id];
+    window.__vturbVariantId = c.id || "";
+    if (v) { PITCH = v.delay; variant = v.name; }
+    else { variant = "desconhecido"; }
+  });
+  var EVENTS = [
+    ["MicroLeadVSL", 0.25],
+    ["LeadVSL", 0.5],
+    ["PitchVSL", 1]
+  ];
+  var sent = {};
+
+  function clickId() {
+    var id = new URLSearchParams(location.search).get("rtkcid");
+    try {
+      if (id) sessionStorage.setItem("rtkcid", id);
+      else id = sessionStorage.getItem("rtkcid");
+    } catch (e) {}
+    if (!id) {
+      var m = document.cookie.match(/rtkclickid-store=([^;]+)/);
+      if (m) id = decodeURIComponent(m[1]);
+    }
+    return id || "";
+  }
+
+  function fire(type) {
+    if (sent[type]) return;
+    var id = clickId();
+    if (!id) return;
+    sent[type] = true;
+    var img = new Image(1, 1);
+    img.src = RT + "/postback?clickid=" + encodeURIComponent(id) + "&type=" + type + (variant ? "&sub1=" + encodeURIComponent(variant) : "") + "&cb=" + Date.now();
+  }
+
+  function player() {
+    return document.querySelector("vturb-smartplayer");
+  }
+
+  setTimeout(function () {
+    if (typeof window.campaignIds !== "undefined") return;
+    var id = clickId();
+    if (!id) return;
+    var img = new Image(1, 1);
+    img.src = RT + "/view?clickid=" + encodeURIComponent(id) + "&referrer=" + encodeURIComponent(document.referrer) + "&cb=" + Date.now();
+  }, 2500);
+
+  setInterval(function () {
+    var p = player();
+    if (!p) return;
+    var t = 0;
+    try {
+      if (!p.played || p.inSmartAutoPlay) return;
+      t = p.currentTime || 0;
+    } catch (e) {
+      return;
+    }
+    fire("PlayVSL");
+    EVENTS.forEach(function (ev) {
+      if (t >= PITCH * ev[1]) fire(ev[0]);
+    });
+  }, 1000);
+
+  document.addEventListener(
+    "click",
+    function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="news.primstore.online/click"]') : null;
+      if (!a) return;
+      var u = new URL(a.href);
+      ["src", "sub8", "utm_src", "sub20"].forEach(function (k) {
+        u.searchParams.delete(k);
+      });
+      var key = "";
+      try {
+        key = player().conversionKey || "";
+      } catch (err) {}
+      if (key) u.searchParams.set("sub20", key);
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (a.target === "_blank") window.open(u.toString(), "_blank");
+      else location.href = u.toString();
+    },
+    true
+  );
+})();
+  </script>
+</head>
+<body>
+  <div class="min-h-screen bg-background">
+
+    <!-- Header with viewer count and urgency -->
+    <div class="header-urgency">
+      <p class="urgency-text">
+        <span class="viewer-count">1225</span> ember nézi éppen ezt a videót. A rendkívül nagy érdeklődés miatt a bemutatót csak eddig tudjuk garantálni:
+        <span class="deadline">2025. 09. 16.</span>
+      </p>
+    </div>
+
+    <!-- Main headline -->
+    <div class="main-headline">
+      <h1 class="headline-text"></h1>
+    </div>
+
+    <!-- Video section -->
+    <div class="video-container">
+<div style="max-width: 400px; margin: 0 auto;">
+<vturb-smartplayer id="ab-6b202a11173190be2cae0d58" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/8671d2f6-c45f-4b55-9776-68f6c495a79a/ab-test/6b202a11173190be2cae0d58/player.js", s.async=!0,document.head.appendChild(s); </script>
+</div>
+
+
+      <style>
+  .esconder {
+    display: none;
+  }
+</style>
+
+<script>
+  /* Delay por video (teste A/B da VTurb): ver o mapa VARIANTS no <head> */
+  var listPitch = window.__listPitch || {};
+  var alreadyInitialized = false;
+  var FALLBACK_DELAY = 1541; /* se o ID do video nao estiver no mapa, abre no menor delay para nao perder venda */
+
+  document.addEventListener("player:ready", function (event) {
+    if (alreadyInitialized) return;
+    var detail = event.detail || {};
+    var config = detail.config || {};
+    var player = detail.player || document.querySelector("vturb-smartplayer");
+    if (!player) return;
+    var pitchConfig = listPitch[config.id];
+    alreadyInitialized = true;
+    if (!pitchConfig && window.console) console.warn("VTurb: ID de video fora do mapa:", config.id);
+    player.displayHiddenElements(pitchConfig ? pitchConfig.delay : FALLBACK_DELAY, [".esconder"], {
+      persist: true
+    });
+    /* Caso 1: usuario ja passou do tempo do delay (persist/troca de aba) */
+    player.addEventListener("player:timeupdate", function () { scrollToKits(); });
+  });
+
+  /* Scroll automatico suave ate os kits quando forem revelados */
+  var scrolled = false;
+  function scrollToKits() {
+    if (scrolled) return;
+    var kits = document.querySelector(".kits-section");
+    if (!kits || kits.offsetParent === null) return; /* ainda oculto (.esconder) */
+    scrolled = true;
+    setTimeout(function () {
+      var y = kits.getBoundingClientRect().top + window.pageYOffset - 12;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }, 250);
+  }
+
+  /* Caso 2: deteccao por polling, garante cobrir o momento do reveal */
+  var scrollTimer = setInterval(function () {
+    if (scrolled) { clearInterval(scrollTimer); return; }
+    scrollToKits();
+  }, 500);
+
+  /* Caso 3: ja persistido (ex.: reload com elementos visiveis) */
+  setTimeout(scrollToKits, 3000);
+</script>
+
+      
+      <p class="sound-notice">🔊 Kérjük, ellenőrizd, hogy be van-e kapcsolva a hang.</p>
+    </div>
+
+    <div class="esconder">
+    <!-- ===== BLOCO DE KITS ===== -->
+    <section class="kits-section">
+      <div class="kits-section-header">
+        <h2 class="kits-title">VÁLASZD KI A CSOMAGODAT MOST</h2>
+        <p class="kits-subtitle">Használd ki ezt a korlátozott ideig érvényes különleges akciót.</p>
+      </div>
+
+      <div class="kits-grid">
+
+        <!-- KIT 5 üveg (destaque - 1º no mobile) -->
+        <div class="kit-card kit-featured">
+          <div class="kit-badge">LEGJOBBAN AJÁNLOTT</div>
+          <div class="kit-inner">
+            <div class="kit-image-wrap">
+              <img src="/assets/img/f3.png" alt="Dermavitta 5 üveges csomag" class="kit-img" loading="lazy">
+            </div>
+            <div class="kit-left">
+              <p class="kit-headline">FIZESS 3-AT, KAPJ 5-ÖT</p>
+              <p class="kit-duration">150 NAPRA ELEGENDŐ</p>
+            </div>
+            <div class="kit-price-wrap">
+              <span class="kit-old-price">116&nbsp;860&nbsp;Ft</span>
+              <span class="kit-arrow">→</span>
+              <span class="kit-price">46&nbsp;900&nbsp;Ft</span>
+            </div>
+            <div class="kit-save-pill">MEGTAKARÍTÁS: 69&nbsp;960&nbsp;Ft</div>
+            <ul class="kit-benefits">
+              <li><span class="check-gold">✔</span> A LEGNAGYOBB KEDVEZMÉNY</li>
+              <li><span class="check-white">✔</span> 6 EXKLUZÍV BÓNUSZ</li>
+              <li><span class="check-white">✔</span> 90 NAPOS GARANCIA</li>
+              <li><span class="check-orange">🚚</span> <strong>+INGYENES SZÁLLÍTÁS</strong></li>
+            </ul>
+          </div>
+          <a href="https://news.primstore.online/click/3" target="_blank" class="kit-btn kit-btn--consegna kit-btn--pulse">🛒 FIZETÉS ÁTVÉTELKOR MOST</a>
+          <div class="kit-btn-sub">🔒 Biztonságos fizetés • 🔑 Fizetés átvételkor • 🚚 Ingyenes kiszállítás</div>
+          <div class="kit-guarantee">✅ <strong>90 NAPOS PÉNZVISSZAFIZETÉSI GARANCIA</strong> — kockázat nélkül próbáld ki!</div>
+        </div>
+
+        <!-- KIT 3 üveg (2º no mobile) -->
+        <div class="kit-card kit-popular">
+          <div class="kit-badge kit-badge--secondary">LEGNÉPSZERŰBB</div>
+          <div class="kit-inner">
+            <div class="kit-image-wrap">
+              <img src="/assets/img/f2.png" alt="Dermavitta 3 üveges csomag" class="kit-img" loading="lazy">
+            </div>
+            <div class="kit-left">
+              <p class="kit-headline">FIZESS 2-T, KAPJ 3-AT</p>
+              <p class="kit-duration">90 NAPRA ELEGENDŐ</p>
+            </div>
+            <div class="kit-price-wrap">
+              <span class="kit-old-price">69&nbsp;170&nbsp;Ft</span>
+              <span class="kit-arrow">→</span>
+              <span class="kit-price">32&nbsp;190&nbsp;Ft</span>
+            </div>
+            <div class="kit-save-pill">MEGTAKARÍTÁS: 36&nbsp;980&nbsp;Ft</div>
+            <ul class="kit-benefits">
+              <li><span class="check-gold">✔</span> 6 EXKLUZÍV BÓNUSZ</li>
+              <li><span class="check-white">✔</span> 60 NAPOS GARANCIA</li>
+              <li><span class="check-orange">🚚</span> <strong>+INGYENES SZÁLLÍTÁS</strong></li>
+            </ul>
+          </div>
+          <a href="https://news.primstore.online/click/2" target="_blank" class="kit-btn kit-btn--consegna">🛒 FIZETÉS ÁTVÉTELKOR MOST</a>
+          <div class="kit-btn-sub">🔒 Biztonságos fizetés • 🔑 Fizetés átvételkor • 🚚 Ingyenes kiszállítás</div>
+          <div class="kit-guarantee">✅ <strong>60 NAPOS PÉNZVISSZAFIZETÉSI GARANCIA</strong> — kockázat nélkül próbáld ki!</div>
+        </div>
+
+        <!-- KIT 1 üveg (3º no mobile) -->
+        <div class="kit-card kit-basic">
+          <div class="kit-badge kit-badge--basic">ALAPCSOMAG</div>
+          <div class="kit-inner">
+            <div class="kit-image-wrap">
+              <img src="/assets/img/f1.png" alt="Dermavitta 1 üveg" class="kit-img" loading="lazy">
+            </div>
+            <div class="kit-left">
+              <p class="kit-headline">1 ÜVEG</p>
+              <p class="kit-duration">30 NAPRA ELEGENDŐ</p>
+            </div>
+            <div class="kit-price-wrap">
+              <span class="kit-price">21&nbsp;950&nbsp;Ft</span>
+            </div>
+            <ul class="kit-benefits">
+              <li><span class="check-white">✔</span> 30 NAPOS GARANCIA</li>
+              <li><span class="check-orange">🚚</span> <strong>+INGYENES SZÁLLÍTÁS</strong></li>
+            </ul>
+          </div>
+          <a href="https://news.primstore.online/click/1" target="_blank" class="kit-btn kit-btn--consegna">🛒 FIZETÉS ÁTVÉTELKOR MOST</a>
+          <div class="kit-btn-sub">🔒 Biztonságos fizetés • 🔑 Fizetés átvételkor • 🚚 Ingyenes kiszállítás</div>
+          <div class="kit-guarantee">✅ <strong>30 NAPOS PÉNZVISSZAFIZETÉSI GARANCIA</strong> — kockázat nélkül próbáld ki!</div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ===== FIM BLOCO DE KITS ===== -->
+    </div>
+    <!-- Scientific references -->
+
+
+    <!-- Comments section -->
+    <div class="comments-section">
+      <div class="comments-container">
+        <div class="comments-header">
+          <h3 class="comments-count" id="commentsCount">32 hozzászólás</h3>
+          <div class="sort-options">
+            <span>Rendezés:</span>
+            <button class="sort-btn" type="button" aria-label="Rendezés a legújabbak szerint">
+              Legújabb
+              <svg class="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6,9 12,15 18,9"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="add-comment">
+          <div class="comment-input-container">
+            <img src="/assets/img/perfil.jpg" alt="Saját profil" class="user-avatar-img" width="32" height="32">
+            <div class="input-area">
+              <input type="text" placeholder="Hozzászólás írása..." class="comment-input" id="newCommentInput" aria-label="Hozzászólás beírására szolgáló mező">
+              <div class="input-actions">
+                <label class="facebook-checkbox">
+                  <input type="checkbox" id="postToFacebook"> Közzététel a Facebookon is
+                </label>
+                <button class="post-btn" id="postCommentBtn" disabled="" type="button">Közzététel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="comments-list" id="commentsList" aria-live="polite"></div>
+
+        <div class="load-more-container">
+          <button class="load-more-btn" type="button">További hozzászólások betöltése</button>
+        </div>
+
+        <div class="facebook-plugin" aria-hidden="true">
+          <div class="facebook-icon">f</div>
+          <span>Facebook közösségi bővítmény</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-text">
+          <p>Ez a weboldal semmilyen kapcsolatban nem áll a Facebookkal, sem az ahhoz kapcsolódó bármely szervezettel. Miután elhagyod a Facebook platformját, a Facebook semmilyen felelősséget nem vállal a weboldalunkon található tartalmakért vagy az ott végzett tevékenységekért.</p>
+          <p>Célunk, hogy világos információkat, hiteles véleményeket és termékeink valós eredményeit mutassuk be. Garantáljuk személyes adataid védelmét: e-mail-címedet és semmilyen más adatodat nem adjuk el, és nem osztjuk meg harmadik felekkel. Emellett soha nem küldünk kéretlen üzeneteket (spamet).</p>
+          <p>Ha kérdésed van, vagy segítségre van szükséged, lépj kapcsolatba velünk az oldalon található linken keresztül. Ügyfélszolgálatunk hétfőtől péntekig, 9:00 és 18:00 óra között érhető el. Az üzenetekre beérkezésük sorrendjében válaszolunk, és igyekszünk a lehető leggyorsabban reagálni.</p>
+          <p>Az ezen az oldalon szereplő vélemények, esettanulmányok és példák termékünk felhasználóitól beküldött eredmények, és nem feltétlenül tükrözik a vásárlók tipikus tapasztalatát. Előfordulhat, hogy egy átlagos személyre nem érvényesek, és nem céljuk annak állítása vagy garantálása, hogy bárki ugyanazokat vagy hasonló eredményeket fog elérni. Az oldalon szereplő egyes neveket és személyazonosításra alkalmas adatokat az érintettek magánszférájának védelme érdekében megváltoztattuk.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/js/main.js?v=20250916-11" defer=""></script>
+
+</body></html>
